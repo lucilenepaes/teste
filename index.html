@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4 – Caminhos Possíveis na APS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .audio-player {
+            background: #ecfdf5;
+            border: 1px solid #d1fae5;
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .custom-shadow {
+            box-shadow: 0 10px 30px -10px rgba(5, 150, 105, 0.2);
+        }
+
+        /* Estilos para o Modal de Imagem */
+        #imageModal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+        }
+
+        #modalImg {
+            max-width: 95%;
+            max-height: 95%;
+            border-radius: 8px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            cursor: default;
+        }
+
+        .zoom-cursor {
+            cursor: zoom-in;
+        }
+    </style>
+</head>
+<body class="gradient-bg text-slate-800">
+
+    <!-- Modal de Tela Cheia -->
+    <div id="imageModal" onclick="closeModal()">
+        <button class="absolute top-5 right-5 text-white text-4xl hover:text-emerald-400 transition-colors">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="modalImg" src="" alt="Ampliada" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- Header / Hero Section -->
+    <header class="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 relative overflow-hidden bg-white">
+        <div class="absolute inset-0 opacity-5 pointer-events-none">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#10b981" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        
+        <div class="z-10 max-w-4xl">
+            <span class="px-4 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-sm uppercase tracking-wider mb-4 inline-block">Módulo 4</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
+                Caminhos possíveis: <span class="text-emerald-600">o que pode ser transformado?</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+                Objetivo: apontar possibilidades concretas de mudança a partir do cotidiano da APS, articulando formação, trabalho e território.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#comecar" class="px-8 py-4 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-all shadow-lg hover:shadow-emerald-200">
+                    Iniciar Aula <i class="fas fa-play ml-2"></i>
+                </a>
+                <div class="px-6 py-4 bg-white border border-slate-200 rounded-xl font-medium text-slate-500 flex items-center">
+                    <i class="far fa-clock mr-2 text-emerald-500"></i> 5-8 minutos
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-24" id="comecar">
+
+        <!-- ABERTURA -->
+        <section class="glass-card p-8 md:p-12 rounded-3xl custom-shadow border border-emerald-50">
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-6 flex items-center">
+                        <span class="w-10 h-10 step-number text-white rounded-lg flex items-center justify-center mr-4 text-xl">0</span>
+                        Do entendimento à transformação
+                    </h2>
+                    <p class="text-lg leading-relaxed text-slate-600 mb-6">
+                        Este módulo é um convite a olhar para os caminhos possíveis, que já existem no SUS e no nosso cotidiano de trabalho, e que podem fortalecer a promoção das equidades na APS.
+                    </p>
+                    <div class="audio-player shadow-inner">
+                        <i class="fas fa-volume-up text-emerald-600 cursor-pointer hover:scale-110 transition-transform"></i>
+                        <div class="flex-1 h-2 bg-emerald-100 rounded-full overflow-hidden">
+                            <div class="w-1/3 h-full bg-emerald-500"></div>
+                        </div>
+                        <span class="text-xs font-mono text-emerald-500">00:40s</span>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-emerald-50 relative group">
+                    <!-- Imagem clicável para ampliação -->
+                    <img 
+                        src="https://i.imgur.com/3DKlOTG.png" 
+                        alt="Profissional de saúde em atendimento" 
+                        class="w-full h-full object-cover zoom-cursor transition-transform duration-300 group-hover:scale-105" 
+                        onclick="openModal(this.src)"
+                        onerror="this.src='https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'">
+                    <div class="absolute bottom-4 right-4 bg-black/50 text-white p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TÓPICO 1 -->
+        <section class="space-y-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-emerald-600 font-bold uppercase text-sm tracking-widest">Tópico 1</span>
+                <h2 class="text-4xl font-bold mt-2">Educação Permanente em Saúde</h2>
+                <p class="text-slate-500 mt-4 italic">Transformar a prática a partir do trabalho</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl custom-shadow border border-slate-100 hover:border-blue-300 transition-colors group">
+                    <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">
+                        <i class="fas fa-graduation-cap text-3xl text-blue-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Aprendizagem no Cotidiano</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        As situações vividas no cotidiano — dificuldades, tensões, dúvidas e acertos — tornam-se oportunidades de reflexão coletiva.
+                    </p>
+                </div>
+                <div class="bg-emerald-700 p-8 rounded-3xl shadow-xl text-white relative overflow-hidden">
+                    <h3 class="text-xl font-bold mb-4 flex items-center relative z-10">
+                        <i class="fas fa-sync-alt mr-3"></i> O Ciclo da Transformação
+                    </h3>
+                    <ul class="space-y-4 opacity-90 relative z-10">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle mt-1 text-emerald-300"></i>
+                            <span>Analisa as próprias práticas</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle mt-1 text-emerald-300"></i>
+                            <span>Questiona rotinas</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle mt-1 text-emerald-300"></i>
+                            <span>Constrói novas formas de agir</span>
+                        </li>
+                    </ul>
+                    <i class="fas fa-leaf absolute -bottom-8 -right-8 text-emerald-600 text-9xl opacity-20"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- TÓPICO 2 -->
+        <section class="relative">
+            <div class="bg-slate-900 rounded-[3rem] p-8 md:p-16 text-white overflow-hidden shadow-2xl">
+                <div class="relative z-10 flex flex-col lg:flex-row gap-12">
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl font-bold mb-8">Práticas interprofissionais: cuidado construído em conjunto</h2>
+                        <div class="aspect-video bg-emerald-900/50 rounded-2xl flex items-center justify-center border border-emerald-500/30 relative group cursor-pointer overflow-hidden">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform"></div>
+                            <i class="fas fa-play text-5xl text-emerald-400 group-hover:scale-110 transition-transform relative z-20"></i>
+                            <div class="absolute bottom-4 left-4 text-sm text-emerald-200 z-20 bg-black/40 px-3 py-1 rounded-full">Vídeo Aula: O Cuidado Complexo (01:30)</div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-6 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors">
+                            <i class="fas fa-users-viewfinder text-emerald-400 text-2xl mb-4"></i>
+                            <h4 class="font-bold mb-2">Planejamento</h4>
+                            <p class="text-sm text-slate-400">Ações compartilhadas entre diferentes saberes.</p>
+                        </div>
+                        <div class="p-6 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors">
+                            <i class="fas fa-comments text-emerald-400 text-2xl mb-4"></i>
+                            <h4 class="font-bold mb-2">Discussão de Casos</h4>
+                            <p class="text-sm text-slate-400">Diálogo aberto sobre necessidades reais.</p>
+                        </div>
+                        <div class="p-6 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors sm:col-span-2">
+                            <i class="fas fa-project-diagram text-emerald-400 text-2xl mb-4"></i>
+                            <h4 class="font-bold mb-2">Projeto Terapêutico Singular</h4>
+                            <p class="text-sm text-slate-400">Construção conjunta sensível às desigualdades do território.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TÓPICO 3 -->
+        <section class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-emerald-200 rounded-3xl rotate-3 opacity-50"></div>
+                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Integração serviço-comunidade" class="rounded-3xl shadow-xl relative z-10">
+                </div>
+            </div>
+            <div class="order-1 md:order-2 space-y-6">
+                <h2 class="text-3xl font-bold">Ensino-serviço-comunidade e o papel do PET</h2>
+                <p class="text-lg text-slate-600 leading-relaxed">A equidade se fortalece quando o cuidado e a formação são construídos <strong>com</strong> o território, e não apenas para o território.</p>
+                <div class="space-y-4">
+                    <div class="flex gap-4 p-5 rounded-2xl bg-white border-l-8 border-emerald-500 custom-shadow">
+                        <span class="text-emerald-600 font-bold text-xl">01</span>
+                        <p class="text-slate-700 font-medium">Formação crítica e comprometida com o SUS.</p>
+                    </div>
+                    <div class="flex gap-4 p-5 rounded-2xl bg-white border-l-8 border-emerald-500 custom-shadow">
+                        <span class="text-emerald-600 font-bold text-xl">02</span>
+                        <p class="text-slate-700 font-medium">Qualificação das práticas nos serviços.</p>
+                    </div>
+                    <div class="flex gap-4 p-5 rounded-2xl bg-white border-l-8 border-emerald-500 custom-shadow">
+                        <span class="text-emerald-600 font-bold text-xl">03</span>
+                        <p class="text-slate-700 font-medium">Valorização dos saberes da comunidade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TÓPICO 4 -->
+        <section class="bg-emerald-600 p-8 md:p-16 rounded-[3rem] text-center text-white relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-3xl font-bold mb-6">APS como espaço de produção de conhecimento</h2>
+                <p class="text-lg opacity-90 max-w-2xl mx-auto mb-12">
+                    A Atenção Primária não é apenas espaço de aplicação de políticas e protocolos. As experiências do cotidiano geram saberes vitais.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-emerald-500/30 p-8 rounded-3xl border border-emerald-400/50 backdrop-blur-md">
+                        <i class="fas fa-eye text-3xl mb-4 text-emerald-200"></i>
+                        <h5 class="font-bold text-xl mb-2">Reconhecer</h5>
+                        <p class="text-sm opacity-80">Identificar o valor das práticas locais.</p>
+                    </div>
+                    <div class="bg-emerald-500/30 p-8 rounded-3xl border border-emerald-400/50 backdrop-blur-md">
+                        <i class="fas fa-pen-nib text-3xl mb-4 text-emerald-200"></i>
+                        <h5 class="font-bold text-xl mb-2">Registrar</h5>
+                        <p class="text-sm opacity-80">Documentar soluções e aprendizados.</p>
+                    </div>
+                    <div class="bg-emerald-500/30 p-8 rounded-3xl border border-emerald-400/50 backdrop-blur-md">
+                        <i class="fas fa-share-alt text-3xl mb-4 text-emerald-200"></i>
+                        <h5 class="font-bold text-xl mb-2">Compartilhar</h5>
+                        <p class="text-sm opacity-80">Difundir saberes por toda a rede.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute top-0 left-0 w-32 h-32 bg-emerald-400 rounded-full blur-[80px] opacity-30"></div>
+        </section>
+
+        <!-- ENCERRAMENTO -->
+        <section class="bg-white p-10 md:p-20 rounded-[3rem] text-center custom-shadow border border-emerald-100">
+            <h2 class="text-4xl font-extrabold text-slate-900 mb-6 tracking-tight">A equidade como prática cotidiana</h2>
+            <p class="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed mb-10">
+                A promoção das equidades no SUS acontece nas escolhas cotidianas, nas relações construídas, na forma como aprendemos e trabalhamos em conjunto.
+            </p>
+            <div class="inline-flex items-center justify-center gap-4 px-8 py-4 bg-emerald-50 text-emerald-700 rounded-2xl font-bold border border-emerald-200">
+                <i class="fas fa-heart text-emerald-500"></i> Compromisso Coletivo • SUS
+            </div>
+        </section>
+
+        <!-- REFERÊNCIAS -->
+        <section class="py-12 border-t border-emerald-200">
+            <h3 class="text-2xl font-bold mb-8 flex items-center text-emerald-800">
+                <i class="fas fa-book-open mr-3 text-emerald-600"></i> Referências Bibliográficas
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Ref 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col justify-between h-full hover:border-emerald-300 transition-all hover:translate-y-[-4px]">
+                    <div>
+                        <div class="text-emerald-600 text-xs font-bold uppercase mb-2">Educação em Saúde</div>
+                        <h5 class="font-bold text-slate-800 mb-2">Educação em Saúde e Empoderamento</h5>
+                        <p class="text-xs text-slate-500 mb-4">Sousa, A. S.; Santos, R. I. F. (2023). Revisão integrativa da atuação multiprofissional.</p>
+                    </div>
+                    <a href="https://www.gvaa.com.br/revista/index.php/REBES/article/view/11390" target="_blank" class="w-full py-3 px-4 bg-emerald-600 text-white rounded-xl text-center text-sm font-bold transition-all flex items-center justify-center gap-2 hover:bg-emerald-700">
+                        Acessar Artigo <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Ref 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col justify-between h-full hover:border-emerald-300 transition-all hover:translate-y-[-4px]">
+                    <div>
+                        <div class="text-emerald-600 text-xs font-bold uppercase mb-2">Integralidade</div>
+                        <h5 class="font-bold text-slate-800 mb-2">Integrality in Care</h5>
+                        <p class="text-xs text-slate-500 mb-4">Nogueira, R. S. (2023). From Primary Health Care to Specialty.</p>
+                    </div>
+                    <a href="https://www.periodicojs.com.br/index.php/hs/article/view/1190" target="_blank" class="w-full py-3 px-4 bg-emerald-600 text-white rounded-xl text-center text-sm font-bold transition-all flex items-center justify-center gap-2 hover:bg-emerald-700">
+                        Acessar Artigo <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Ref 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col justify-between h-full hover:border-emerald-300 transition-all hover:translate-y-[-4px]">
+                    <div>
+                        <div class="text-emerald-600 text-xs font-bold uppercase mb-2">Diversidade</div>
+                        <h5 class="font-bold text-slate-800 mb-2">Equidade e Diversidade</h5>
+                        <p class="text-xs text-slate-500 mb-4">Prichula, F. F. et al. Entendimento de profissionais do SUS.</p>
+                    </div>
+                    <a href="https://www.sprgs.org.br/diaphora/ojs/index.php/diaphora/article/view/533" target="_blank" class="w-full py-3 px-4 bg-emerald-600 text-white rounded-xl text-center text-sm font-bold transition-all flex items-center justify-center gap-2 hover:bg-emerald-700">
+                        Acessar Artigo <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Documentos Oficiais -->
+                <div class="md:col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                    <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" class="p-5 bg-emerald-800 text-white rounded-2xl text-center font-bold hover:bg-emerald-900 transition-colors flex items-center justify-center gap-3 shadow-lg">
+                        <i class="fas fa-gavel"></i> Constituição Federal
+                    </a>
+                    <a href="https://www.planalto.gov.br/ccivil_03/leis/l8080.htm" target="_blank" class="p-5 bg-emerald-700 text-white rounded-2xl text-center font-bold hover:bg-emerald-800 transition-colors flex items-center justify-center gap-3 shadow-lg">
+                        <i class="fas fa-balance-scale"></i> Lei Orgânica 8.080
+                    </a>
+                    <a href="https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prt2436_22_09_2017.html" target="_blank" class="p-5 bg-emerald-600 text-white rounded-2xl text-center font-bold hover:bg-emerald-700 transition-colors flex items-center justify-center gap-3 shadow-lg">
+                        <i class="fas fa-hospital"></i> PNAB Atualizada
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 bg-white text-center text-slate-400 border-t border-emerald-100">
+        <div class="flex justify-center gap-6 mb-6">
+            <i class="fas fa-leaf text-emerald-200 text-2xl"></i>
+            <i class="fas fa-plus-square text-emerald-200 text-2xl"></i>
+            <i class="fas fa-users text-emerald-200 text-2xl"></i>
+        </div>
+        <p class="font-semibold text-slate-600">Programa de Formação Interprofissional em Saúde</p>
+        <p class="text-xs mt-2 italic">Atenção Primária: O coração do SUS.</p>
+    </footer>
+
+    <script>
+        // Funções para o Modal (Lightbox)
+        function openModal(src) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            modal.style.display = "flex";
+            modalImg.src = src;
+            document.body.style.overflow = "hidden"; // Prevenir scroll ao ver a imagem
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = "none";
+            document.body.style.overflow = "auto"; // Restaurar scroll
+        }
+
+        // Fechar modal com tecla ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        // Efeitos de áudio/play
+        document.querySelectorAll('.audio-player, .aspect-video').forEach(el => {
+            el.addEventListener('click', function() {
+                const icon = this.querySelector('i.fa-volume-up, i.fa-play');
+                if (icon) {
+                    const originalClass = icon.classList.contains('fa-volume-up') ? 'fa-volume-up' : 'fa-play';
+                    icon.classList.remove(originalClass);
+                    icon.classList.add('fa-spinner', 'fa-spin');
+                    
+                    setTimeout(() => {
+                        icon.classList.remove('fa-spinner', 'fa-spin');
+                        icon.classList.add('fa-pause');
+                        setTimeout(() => {
+                            icon.classList.remove('fa-pause');
+                            icon.classList.add(originalClass);
+                        }, 2000);
+                    }, 800);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
